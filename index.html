@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contribution de Rémy Mutombo</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .carousel-item img {
+            max-height: 400px;
+            object-fit: cover;
+        }
+        section {
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+        table th, table td {
+            vertical-align: middle !important;
+        }
+        .total-row {
+            font-weight: bold;
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Contribution</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#photo">Photos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tableau">Tableau</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Accueil -->
+<section id="accueil" class="container text-center">
+    <h1 class="mb-3">Bienvenue</h1>
+    <p class="lead text-muted">Suivez l’évolution des contributions de Rémy Mutombo et de ses collaborateurs.</p>
+</section>
+
+<!-- Photos diaporama -->
+<section id="photo" class="container text-center">
+    <h3 class="mb-4">Rémy Mutombo</h3>
+    <div id="photoSlider" class="carousel slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="RM1.jpg" class="d-block mx-auto rounded shadow" alt="Photo 1">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-3 py-1">
+            <h5>Rémy Mutombo</h5>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="RM2.jpg" class="d-block mx-auto rounded shadow" alt="Photo 2">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-3 py-1">
+            <h5>Rémy Mutombo</h5>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#photoSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Précédent</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#photoSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Suivant</span>
+      </button>
+    </div>
+</section>
+
+<!-- Tableau des contributions -->
+<section id="tableau" class="container">
+    <h2 class="mb-4 text-center">Tableau des contributions</h2>
+    <div class="table-responsive shadow rounded">
+        <table class="table table-striped table-hover table-bordered bg-white" id="contributionTable">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nom</th>
+                    <th>Date</th>
+                    <th>Montant ($)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ARNOLD NTAMBWE</td><td>2026-02-21</td><td>15</td></tr>
+                <tr><td>PENIEL KASONGO</td><td>2026-02-21</td><td>15</td></tr>
+                <tr><td>CAROLE BARAKA</td><td>2026-02-21</td><td>11</td></tr>
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="2">Total</td>
+                    <td id="totalAmount">$0</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Script pour calculer le total -->
+<script>
+    const table = document.getElementById('contributionTable').getElementsByTagName('tbody')[0];
+    let total = 0;
+    for (let i = 0; i < table.rows.length; i++) {
+        total += parseFloat(table.rows[i].cells[2].innerText);
+    }
+    document.getElementById('totalAmount').innerText = '$' + total;
+</script>
+
+</body>
+</html>
